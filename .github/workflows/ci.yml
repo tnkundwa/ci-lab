@@ -1,0 +1,27 @@
+name: Test workflow
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+        branches:
+            - main
+
+jobs:
+    start:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Fetch the code
+              uses: actions/checkout@v6
+
+            - name: setup node
+              uses: actions/setup-node@v7
+
+            - name: install deps
+              run: npm ci
+
+            - name: test the codes
+              run: npm test
+        
+    
