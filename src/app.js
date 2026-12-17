@@ -18,7 +18,7 @@ function createApp() {
       res.statusCode = 404;
       res.end(JSON.stringify({ error: 'not found' }));
     }
-  };
+  });
 }
 
 module.exports = { add, createApp };
